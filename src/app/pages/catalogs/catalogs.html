@@ -1,10 +1,9 @@
 <header class="page-heading">
   <div>
     <p class="eyebrow">LAS PERSONAS Y LOS DETALLES DE TU ESTUDIO</p>
-    <h1>Servicios y manicuristas</h1>
+    <h1><app-icon name="sparkle" class="heading-icon" />Servicios y manicuristas</h1>
     <p>Configura lo que ofreces y quién realizará cada servicio.</p>
   </div>
-  <app-icon name="sparkle" />
 </header>
 <div class="catalog-layout">
   <section class="panel catalog-panel">
@@ -70,7 +69,7 @@
           </button>
         </div>
       } @empty {
-        <p class="helper">Crea tu catálogo de servicios para comenzar.</p>
+        <p class="helper">Crea tu primer servicio para comenzar.</p>
       }
     </div>
     <form (ngSubmit)="saveService()">

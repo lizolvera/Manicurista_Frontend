@@ -172,6 +172,12 @@ nav b {
   font-weight: 600;
 }
 
+.studio-profile-name {
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .studio-profile small {
   display: block;
   margin-top: 5px;
