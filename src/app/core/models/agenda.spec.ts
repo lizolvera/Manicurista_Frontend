@@ -193,7 +193,7 @@ describe('Recorrido persistente de agenda', () => {
       ...appointment(),
       manicuristId: 'manicurista-001',
       serviceId: 'servicio-001',
-      timeId: 'tiempo-045',
+      timeId: 'tiempo-001',
       duration: 0.75,
       buffer: 15,
       date: SCENARIO_DATE,

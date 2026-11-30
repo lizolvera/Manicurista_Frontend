@@ -23,6 +23,7 @@ export type AgendaCommand =
   | { action: 'save-design'; payload: Design }
   | { action: 'save-manicurist'; payload: Manicurist }
   | { action: 'save-service'; payload: Service }
+  | { action: 'delete-service'; payload: { id: string } }
   | { action: 'save-time'; payload: ServiceTime }
   | { action: 'reset-scenario'; payload: { scenario: ScenarioId } };
 
@@ -369,6 +370,22 @@ export function applyCommand(
       // Bookings keep their own duration/buffer snapshot; editing the catalog never rewrites them.
       break;
     }
+    case 'delete-service': {
+      const id = command.payload?.id;
+      requireId(id);
+      const target = services.find((s) => s.id === id);
+      if (!target) throw new Error('No se encontró el servicio.');
+      services = services.filter((s) => s.id !== id);
+      // Bookings and designs keep their own snapshot (name, price, time); nothing else is rewritten.
+      record({
+        scenario: old.scenario,
+        action: 'eliminar-servicio',
+        appointmentId: '',
+        result: 'ok',
+        message: `Servicio "${target.name}" eliminado del catálogo.`,
+      });
+      break;
+    }
     case 'reset-scenario': {
       const scenario = command.payload?.scenario;
       if (!isScenario(scenario))
@@ -381,7 +398,19 @@ export function applyCommand(
         result: 'ok',
         message: `Escenario ${scenario} cargado para el día de prueba ${SCENARIO_DATE}`,
       });
-      return { ...scenarioState(scenario), log, scenario };
+      // El escenario solo reemplaza citas y avisos de demostración; el catálogo y los
+      // datos propios (clientas, diseños, manicuristas, servicios, tiempos) se conservan.
+      const demo = scenarioState(scenario);
+      return {
+        ...demo,
+        clients: old.clients,
+        designs: old.designs,
+        manicurists: old.manicurists,
+        services: old.services,
+        times: old.times,
+        log,
+        scenario,
+      };
     }
     default:
       throw new Error('Acción inválida.');

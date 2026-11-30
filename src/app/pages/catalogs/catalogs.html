@@ -64,9 +64,18 @@
               {{ s.active ? 'Activo' : 'Inactivo' }}</small
             >
           </div>
-          <button (click)="editService(s)" [attr.aria-label]="'Editar servicio ' + s.name">
-            Editar
-          </button>
+          <div class="row-actions">
+            <button (click)="editService(s)" [attr.aria-label]="'Editar servicio ' + s.name">
+              Editar
+            </button>
+            <button
+              class="danger"
+              (click)="deleteService(s)"
+              [attr.aria-label]="'Eliminar servicio ' + s.name"
+            >
+              Eliminar
+            </button>
+          </div>
         </div>
       } @empty {
         <p class="helper">Crea tu primer servicio para comenzar.</p>
@@ -159,7 +168,7 @@
           >Duración · horas
           <select name="timeDuration" [(ngModel)]="time.duration" required>
             @for (d of durationOptions; track d) {
-              <option [value]="d">{{ d }} h</option>
+              <option [ngValue]="d">{{ d }} h</option>
             }
           </select>
           <small>La duración se especifica en horas (0.5 = 30 min).</small></label

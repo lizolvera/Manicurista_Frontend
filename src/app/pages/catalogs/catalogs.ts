@@ -23,6 +23,21 @@ export class CatalogsPage {
   editService(s: Service) {
     this.service = { ...s };
   }
+  async deleteService(s: Service) {
+    if (
+      !window.confirm(
+        `¿Eliminar "${s.name}" del catálogo? Las citas y diseños anteriores conservan su copia.`,
+      )
+    )
+      return;
+    if (
+      await this.store.command(
+        { action: 'delete-service', payload: { id: s.id } },
+        'Servicio eliminado del catálogo.',
+      )
+    )
+      if (this.service.id === s.id) this.resetService();
+  }
   editTime(t: ServiceTime) {
     this.time = { ...t };
   }

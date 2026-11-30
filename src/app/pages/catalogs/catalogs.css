@@ -89,6 +89,13 @@
   flex-shrink: 0;
 }
 
+.catalog-row .row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 /* Formulario: bloque integrado dentro de la tarjeta */
 .catalog-panel form {
   margin-top: auto;
