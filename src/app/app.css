@@ -26,53 +26,55 @@
 
 .brand {
   display: flex;
-  gap: 14px;
   align-items: center;
+  gap: 12px;
+  padding: 20px 15px;
+  border-bottom: 1px solid var(--border);
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 500;
   font-style: italic;
+  color: var(--ink);
+}
+
+.brand-logo-wrap {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: transparent;
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
+
+.brand-text {
+  min-width: 0;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.brand-text small {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--rose);
+  margin-top: 6px;
   white-space: nowrap;
 }
 
-.brand > div {
-  color: #ffffff;
-}
-
-.brand small {
+.brand-text small span {
   display: block;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 1px;
-  color: var(--rose);
-  margin-top: 4px;
-}
-
-.brand-symbol {
-  display: block;
-  position: relative;
-  width: 45px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 38px;
-  color: var(--rose);
-  letter-spacing: -8px;
-}
-
-.brand-symbol span {
-  font-size: 32px;
-}
-
-.brand-symbol i {
-  position: absolute;
-  font-size: 18px;
-  font-style: normal;
-  right: 2px;
-  top: -6px;
-  color: var(--rose-dark);
 }
 
 .navigation-label {
@@ -82,7 +84,7 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 56px 12px 20px;
+  margin: 16px 12px 20px;
 }
 
 nav {
@@ -299,10 +301,15 @@ footer small {
     width: 205px;
     padding: 30px 17px;
   }
-  
+
   .brand {
-    font-size: 22px;
-    gap: 8px;
+    font-size: 24px;
+    padding: 20px 8px;
+  }
+
+  .brand-logo-wrap {
+    width: 52px;
+    height: 52px;
   }
   
   main {
@@ -331,9 +338,19 @@ footer small {
   }
   
   .brand {
-    font-size: 24px;
+    justify-content: center;
+    padding: 16px 0;
   }
-  
+
+  .brand-text {
+    display: none;
+  }
+
+  .brand-logo-wrap {
+    width: 44px;
+    height: 44px;
+  }
+
   .navigation-label,
   .studio-note,
   .studio-profile {
